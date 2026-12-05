@@ -40,11 +40,11 @@
 
   const skip = document.createElement("a");
   skip.className = "flp-skip";
-  skip.href = "#home";
+  skip.href = "#main-content";
   skip.textContent = "Aller au contenu principal";
-  document.body.prepend(skip);
+  document.body.prepend(skip);\n  const main = document.querySelector("main");\n  if (main) main.id = "main-content";
 
-  const header = document.querySelector("header>div");
+  const header = document.querySelector("header>div") || document.querySelector("header");
   if (header) {
     const tools = document.createElement("div");
     tools.className = "flp-toolbar";
