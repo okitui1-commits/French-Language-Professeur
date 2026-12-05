@@ -85,7 +85,7 @@
       if (!value) notes.push("Commencez par rédiger quelques phrases.");
       else {
         if (!/^[A-ZÀÂÇÉÈÊËÎÏÔÙÛÜ]/u.test(value)) notes.push("Commencez votre texte par une majuscule.");
-        if (!/[.!?][”»’]?$/.u.test(value)) notes.push("Ajoutez une ponctuation finale.");
+        if (!/[.!?][”»’]?$/u.test(value)) notes.push("Ajoutez une ponctuation finale.");
         if (words.length < 40) notes.push("Développez vos idées : visez au moins 40 mots.");
         if (sentences > 0 && words.length / sentences > 28) notes.push("Certaines phrases sont longues : pensez à les alléger.");
         if (/\b(a|est|et|son|sont)\b/iu.test(value)) notes.push("Relisez les homophones : a/à, et/est, son/sont.");
