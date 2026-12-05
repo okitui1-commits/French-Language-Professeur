@@ -64,4 +64,4 @@ function advance(){if(!locked)return;clearTimeout(timer);if(index<questions.leng
 next.addEventListener("click",()=>{clearTimeout(timer);advance()});restart.addEventListener("click",()=>{clearTimeout(timer);index=0;score=0;render()});render();
 document.getElementById("listen").addEventListener("click",()=>{if(!("speechSynthesis" in window)){alert("La lecture audio n’est pas disponible dans ce navigateur.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById("audioText").textContent);u.lang="fr-FR";u.rate=.9;speechSynthesis.speak(u)});
 document.getElementById("countWords").addEventListener("click",()=>{const t=document.getElementById("draft").value.trim(),n=t?t.split(/\s+/).length:0;document.getElementById("draftCount").textContent=n+" mot(s). "+(n<120?"Ajoute des détails pour atteindre 120 à 150 mots.":n>150?"Relis ton texte pour viser 120 à 150 mots.":"Tu es dans la longueur demandée.")});
-</script></body></html>
+</script><script src="enhancements.js" defer></script>\n</body></html>
