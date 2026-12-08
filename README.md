@@ -7,6 +7,7 @@ A browser-based French-learning workspace for independent learners, teachers and
 ## Learning areas
 
 - **CEFR pathway:** A1–C2 level selection, guided lessons and level-based exercises.
+- **A1–C2 level dictionaries:** a dedicated reference with differentiated communicative functions, grammar, vocabulary domains, pronunciation, discourse genres, tasks and mastery criteria for every level. Open `level-dictionaries.html`.
 - **Grammar and practice:** explanations, examples, multiple-choice questions and corrective feedback.
 - **Vocabulary:** interactive review cards plus a dedicated spaced-repetition deck with A1–C2 starter words, learner-created cards, due queues, recall ratings, and JSON import/export.
 - **Writing:** a short writing workshop with word, sentence and paragraph counts, basic revision prompts, and automatic local draft saving.
@@ -40,6 +41,7 @@ Progress, theme preference and writing drafts are saved in the browser's `localS
 - `ib.html`, `myp*.html`, `french-b.html`, `ab-initio.html` — IB pathways and course resources.
 - `enhancements.js` — shared progressive enhancement layer.
 - `vocabulary-review.html` — spaced-repetition vocabulary review tool.
+- `level-dictionaries.html` — detailed, differentiated A1–C2 French level reference.
 - `LEARNING_PATHS.md` — learning pathway design notes.
 
 ## Contributing
