@@ -1,13 +1,13 @@
 # Improvement notes
 
-## Implemented in this change\n\n7. **Spaced-repetition vocabulary** — standalone A1–C2 review deck, starter vocabulary, learner-created cards, due-date queue, four recall ratings, and JSON backup/import. Scheduling and deck data stay in the current browser.
-
+## Implemented in this change
 1. **Consistent interface layer** — shared responsive spacing, improved card hierarchy, clearer hover/focus feedback, and reduced-motion handling.
 2. **Accessibility** — skip-to-content link, explicit navigation control relationships, pressed-state announcements, and focus movement to the active section heading.
 3. **Learner preferences** — persistent light/dark theme toggle.
 4. **Writing workflow** — automatic local draft recovery, a keyboard shortcut (Ctrl/⌘ + Enter), word/sentence/paragraph counts, and targeted self-review prompts.
 5. **Reliability and clarity** — one consolidated writing-analysis action replaces two competing legacy click handlers; duplicate home-page description metadata removed.
 6. **Coverage** — the shared enhancement layer is loaded by the dashboard, curriculum, IB, MYP phase, French B and ab initio pages.
+7. **Spaced-repetition vocabulary** — standalone A1–C2 review deck, starter vocabulary, learner-created cards, due-date queue, four recall ratings, and JSON backup/import. Scheduling and deck data stay in the current browser.
 
 ## Recommended next development phase
 
