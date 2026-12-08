@@ -38,7 +38,8 @@ Progress, theme preference and writing drafts are saved in the browser's `localS
 - `index.html` — interactive learning dashboard.
 - `curriculum.html` — CEFR, DELF/DALF and curriculum reference.
 - `ib.html`, `myp*.html`, `french-b.html`, `ab-initio.html` — IB pathways and course resources.
-- `enhancements.js` — shared progressive enhancement layer.\n- `vocabulary-review.html` — spaced-repetition vocabulary review tool.
+- `enhancements.js` — shared progressive enhancement layer.
+- `vocabulary-review.html` — spaced-repetition vocabulary review tool.
 - `LEARNING_PATHS.md` — learning pathway design notes.
 
 ## Contributing
