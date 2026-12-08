@@ -37,7 +37,9 @@ const starter=[
 ];
 const uid=()=> "w"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fresh=()=>starter.map(([fr,en,ex,level,kind])=>({id:uid(),fr,en,ex,level,kind,created:Date.now(),due:Date.now(),interval:0,reps:0,lapses:0}));
-let deck=[],current=null,reviewed=0,queue=[],shown=0;\nconst todayKey=()=>new Date().toLocaleDateString("en-CA");\nfunction loadReviewCount(){try{const v=JSON.parse(localStorage.getItem("flp-vocab-review-count")||"{}");reviewed=v.date===todayKey()?Number(v.count)||0:0}catch{reviewed=0}}\nfunction saveReviewCount(){try{localStorage.setItem("flp-vocab-review-count",JSON.stringify({date:todayKey(),count:reviewed}))}catch{}}
+let deck=[],current=null,reviewed=0,queue=[],shown=0;
+const todayKey=()=>new Date().toLocaleDateString("en-CA");\nfunction loadReviewCount(){try{const v=JSON.parse(localStorage.getItem("flp-vocab-review-count")||"{}");reviewed=v.date===todayKey()?Number(v.count)||0:0}catch{reviewed=0}}
+function saveReviewCount(){try{localStorage.setItem("flp-vocab-review-count",JSON.stringify({date:todayKey(),count:reviewed}))}catch{}}
 const $=id=>document.getElementById(id);
 function load(){try{const raw=JSON.parse(localStorage.getItem(STORAGE));deck=Array.isArray(raw)?raw:fresh()}catch{deck=fresh()}loadReviewCount();save()}
 function save(){try{localStorage.setItem(STORAGE,JSON.stringify(deck))}catch{$("toolMessage").textContent="Browser storage is full. Export your deck to keep a backup."}}
