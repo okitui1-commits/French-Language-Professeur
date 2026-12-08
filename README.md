@@ -8,7 +8,7 @@ A browser-based French-learning workspace for independent learners, teachers and
 
 - **CEFR pathway:** A1–C2 level selection, guided lessons and level-based exercises.
 - **Grammar and practice:** explanations, examples, multiple-choice questions and corrective feedback.
-- **Vocabulary:** interactive review cards.
+- **Vocabulary:** interactive review cards plus a dedicated spaced-repetition deck with A1–C2 starter words, learner-created cards, due queues, recall ratings, and JSON import/export.
 - **Writing:** a short writing workshop with word, sentence and paragraph counts, basic revision prompts, and automatic local draft saving.
 - **Listening and pronunciation:** browser speech synthesis for French listening and model pronunciation.
 - **IB resources:** MYP/PEI phases, French B SL/HL and ab initio resources.
@@ -38,7 +38,7 @@ Progress, theme preference and writing drafts are saved in the browser's `localS
 - `index.html` — interactive learning dashboard.
 - `curriculum.html` — CEFR, DELF/DALF and curriculum reference.
 - `ib.html`, `myp*.html`, `french-b.html`, `ab-initio.html` — IB pathways and course resources.
-- `enhancements.js` — shared progressive enhancement layer.
+- `enhancements.js` — shared progressive enhancement layer.\n- `vocabulary-review.html` — spaced-repetition vocabulary review tool.
 - `LEARNING_PATHS.md` — learning pathway design notes.
 
 ## Contributing
