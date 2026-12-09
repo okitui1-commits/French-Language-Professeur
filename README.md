@@ -46,3 +46,7 @@ Progress, theme preference and writing drafts are saved in the browser's `localS
 ## Contributing
 
 Please test changes on a phone-sized viewport and a desktop viewport, verify keyboard navigation, and check that progress and drafts survive a page refresh.
+
+## Atelier d'écoute et de prononciation
+
+La page `atelier-ecoute-prononciation.html` propose des dialogues progressifs du niveau A1 au C2, une écoute par synthèse vocale du navigateur, une transcription masquable, des questions de compréhension, des modèles de répétition et des défis adaptés au niveau. La disponibilité et la qualité des voix françaises dépendent du navigateur et de l'appareil ; il ne s'agit pas d'enregistrements audio de locuteurs natifs.
