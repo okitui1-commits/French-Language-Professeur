@@ -25,6 +25,15 @@ The shared enhancement layer adds:
 - a unified writing analysis action with practical revision prompts;
 - reduced-motion support.
 
+## Navigation organisée
+
+- `plan-du-site.html` — index thématique des parcours CECRL, des ressources IB et des outils d'apprentissage.
+- `level-dictionaries.html` — accès détaillé aux leçons par niveau.
+
+## Contrôle qualité automatisé
+
+À chaque pull request et mise à jour de `main`, GitHub Actions exécute `node scripts/site-audit.mjs`. Le contrôle vérifie les liens et ressources locaux référencés par les pages HTML ainsi que la syntaxe des scripts JavaScript intégrés et des fichiers `.js`. Il ne remplace pas les essais dans un navigateur (affichage mobile, interactions, synthèse vocale et stockage local).
+
 ## Run locally
 
 This is a static site. Open `index.html` in a browser or serve the repository root with any static web server. No build step is required.

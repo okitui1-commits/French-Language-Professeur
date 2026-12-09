@@ -42,7 +42,9 @@
   skip.className = "flp-skip";
   skip.href = "#main-content";
   skip.textContent = "Aller au contenu principal";
-  document.body.prepend(skip);\n  const main = document.querySelector("main");\n  if (main) main.id = "main-content";
+  document.body.prepend(skip);
+  const main = document.querySelector("main");
+  if (main) main.id = "main-content";
 
   const header = document.querySelector("header>div") || document.querySelector("header");
   if (header) {
