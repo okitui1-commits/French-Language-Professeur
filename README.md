@@ -40,6 +40,7 @@ Progress, theme preference and writing drafts are saved in the browser's `localS
 - `ib.html`, `myp*.html`, `french-b.html`, `ab-initio.html` — IB pathways and course resources.
 - `enhancements.js` — shared progressive enhancement layer.
 - `vocabulary-review.html` — spaced-repetition vocabulary review tool.
+- `b1-programme.html` — detailed B1 curriculum blueprint with eight thematic modules, CEFR outcomes, grammar progression, text genres and assessment criteria.
 - `LEARNING_PATHS.md` — learning pathway design notes.
 
 ## Contributing
