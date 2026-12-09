@@ -12,7 +12,7 @@ A browser-based French-learning workspace for independent learners, teachers and
 - **Writing:** a short writing workshop with word, sentence and paragraph counts, basic revision prompts, and automatic local draft saving.
 - **Listening and pronunciation:** browser speech synthesis for French listening and model pronunciation.
 - **IB resources:** MYP/PEI phases, French B SL/HL and ab initio resources.
-- **Progress:** selected level, activity counts and practice score are stored in the learner's browser.
+- **Progress:** a dedicated A1–C2 tracker records practice sessions, competency scores, exercise history and weekly study-time goals, with JSON backup and restore.
 
 ## Recent experience improvements
 
