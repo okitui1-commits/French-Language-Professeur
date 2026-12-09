@@ -25,7 +25,8 @@ const KEY='flp-progress-v1',skills=['Compréhension orale','Compréhension écri
 const iso=d=>{const x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 $('date').value=iso(new Date());
 const pathways={'CECRL':['A1','A2','B1','B2','C1','C2'],'IB MYP':['PEI / MYP · Phase 1','PEI / MYP · Phase 2','PEI / MYP · Phase 3'],'IB DP':['French B · SL','French B · HL','French ab initio · SL']};
-function updatePathways(){const f=$('framework').value,sel=$('level'),old=sel.value;sel.innerHTML=pathways[f].map(v=>'<option>'+v+'</option>').join('');if(pathways[f].includes(old))sel.value=old;}\n$('framework').addEventListener('change',updatePathways);
+function updatePathways(){const f=$('framework').value,sel=$('level'),old=sel.value;sel.innerHTML=pathways[f].map(v=>'<option>'+v+'</option>').join('');if(pathways[f].includes(old))sel.value=old;}
+$('framework').addEventListener('change',updatePathways);
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return{goal:Number(v.goal)||150,sessions:Array.isArray(v.sessions)?v.sessions.map(x=>({...x,framework:x.framework||'CECRL'})):[]}}catch{return{goal:150,sessions:[]}}}
 let data=load();function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d}
