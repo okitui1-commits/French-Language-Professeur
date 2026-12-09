@@ -53,4 +53,5 @@ $("next").onclick=()=>{if(n<qs.length-1){n++;render()}else{$("question").textCon
 $("restart").onclick=()=>{n=0;score=0;$("restart").hidden=true;render()};render();
 $("draft").addEventListener("input",()=>{let t=$("draft").value.trim();$("stats").textContent=(t?t.split(/\s+/).length:0)+" mot(s)"});
 $("analyse").onclick=()=>{let t=$("draft").value.toLowerCase();let past=/\b(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont)\b/.test(t)&&/\b(é|i|u|it|is|ert|été|fait|pris|vu)\b/.test(t);let future=/\b(vais|vas|va|allons|allez|vont)\b/.test(t);let connectors=["d'abord","ensuite","puis","après","enfin","finalement"].filter(x=>t.includes(x));let freq=["toujours","souvent","parfois","rarement","jamais","d'habitude"].filter(x=>t.includes(x));$("result").textContent="Indices détectés — passé composé : "+(past?"oui":"à ajouter")+". Futur proche : "+(future?"oui":"à ajouter")+". Connecteurs temporels : "+connectors.length+"/3 minimum. Expressions de fréquence : "+freq.length+"/1 minimum. Vérifie aussi les auxiliaires, les accords et la cohérence des temps."};
-</script></body></html>
+</script><script src="oral-practice.js" defer></script>
+</body></html>

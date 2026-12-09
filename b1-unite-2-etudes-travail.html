@@ -62,4 +62,5 @@ function render(){done=false;counter.textContent="Question "+(n+1)+" sur "+qs.le
 function answer(i){if(done)return;done=true;let q=qs[n];if(i===q.a){score++;feedback.textContent="Bonne réponse. "+q.e;feedback.className="feedback good"}else{feedback.textContent="Réponse attendue : « "+q.o[q.a]+" ». "+q.e;feedback.className="feedback bad"}[...choices.children].forEach((b,j)=>{b.disabled=true;if(j===q.a)b.style.borderColor="#18794e"});bar.style.width=((n+1)/qs.length*100)+"%";if(n===qs.length-1){restart.hidden=false;result.textContent="Résultat : "+score+" / "+qs.length+". "+(score>=8?"Très bien ! Tu sais adapter tes formulations.":"Relis les explications, puis refais l'exercice pour consolider les structures.")}else next.hidden=false}
 next.onclick=()=>{n++;render()};restart.onclick=()=>{n=0;score=0;render()};
 const draft=document.getElementById("draft"),words=document.getElementById("words");draft.addEventListener("input",()=>{let count=draft.value.trim()?draft.value.trim().split(/\s+/).length:0;words.textContent=count+" mot"+(count>1?"s":"")+(count<120?" · vise au moins 120 mots":count>160?" · essaie de rester sous 160 mots":" · longueur dans la cible")});render();
-</script></body></html>
+</script><script src="oral-practice.js" defer></script>
+</body></html>

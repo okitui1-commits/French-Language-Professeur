@@ -50,3 +50,7 @@ Please test changes on a phone-sized viewport and a desktop viewport, verify key
 ## Atelier d'écoute et de prononciation
 
 La page `atelier-ecoute-prononciation.html` propose des dialogues progressifs du niveau A1 au C2, une écoute par synthèse vocale du navigateur, une transcription masquable, des questions de compréhension, des modèles de répétition et des défis adaptés au niveau. La disponibilité et la qualité des voix françaises dépendent du navigateur et de l'appareil ; il ne s'agit pas d'enregistrements audio de locuteurs natifs.
+
+## Pratique orale intégrée aux 50 leçons
+
+Chaque leçon A1–C2 charge `oral-practice.js`, qui ajoute une activité contextuelle à partir du titre et d'extraits de la leçon. L'apprenant peut écouter le modèle par synthèse vocale française (si disponible dans le navigateur), ralentir la lecture, répéter, relever un défi de production adapté au CECRL et noter son autoévaluation. Les voix dépendent du navigateur et de l'appareil ; aucune piste audio enregistrée n'est fournie.

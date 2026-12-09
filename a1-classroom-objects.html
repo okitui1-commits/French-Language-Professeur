@@ -46,4 +46,5 @@ $("next").onclick=()=>{if(n<qs.length-1){n++;render()}else{$("question").textCon
 $("restart").onclick=()=>{n=0;score=0;$("restart").classList.add("hidden");render()};render();
 $("draft").addEventListener("input",()=>{const t=$("draft").value.trim();$("stats").textContent=(t?t.split(/\s+/).length:0)+" mot(s)";});
 $("analyse").onclick=()=>{const t=$("draft").value.toLowerCase();const words=["stylo","crayon","gomme","cahier","livre","sac","trousse","règle","table","chaise","tableau","porte","fenêtre","ordinateur","professeur"];const count=words.filter(w=>t.includes(w)).length;const articles=(t.match(/\b(un|une|des|le|la|les|l')\b/g)||[]).length;const places=(t.match(/\b(dans|sur|sous|devant|derrière|près|côté)\b/g)||[]).length;$("result").textContent="Mots du lexique repérés : "+count+"/15. Articles repérés : "+articles+". Prépositions de lieu repérées : "+places+". Objectif : au moins 5 mots, 4 articles et 2 prépositions. Relis ensuite les accords et les accents."};
-</script></body></html>
+</script><script src="oral-practice.js" defer></script>
+</body></html>

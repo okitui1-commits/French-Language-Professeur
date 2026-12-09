@@ -73,4 +73,5 @@ function answer(i){if(answered)return;answered=true;const x=questions[index];if(
 next.addEventListener("click",()=>{index++;show()});restart.addEventListener("click",()=>{index=0;score=0;show()});
 const draft=document.getElementById("draft"),words=document.getElementById("words");draft.addEventListener("input",()=>{const n=draft.value.trim()?draft.value.trim().split(/\s+/).length:0;words.textContent=n+" mot"+(n>1?"s":"")+(n<160?" · vise au moins 160 mots":n>200?" · essaie de rester sous 200 mots":" · longueur dans la cible")});
 show();
-</script></body></html>
+</script><script src="oral-practice.js" defer></script>
+</body></html>
