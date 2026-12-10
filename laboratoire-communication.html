@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19243b">
+<title>Laboratoire de communication | French Language Professeur</title>
+<meta name="description" content="Entraînez-vous à communiquer en français avec des mises en situation A1 à C2, des expressions utiles, des modèles et une autoévaluation.">
+<link rel="canonical" href="https://okitui1-commits.github.io/French-Language-Professeur/laboratoire-communication.html">
+<link rel="stylesheet" href="site-theme.css?v=1">
+<style>
+:root{--lab-blue:#3157d5;--lab-line:#e3e9f2;--lab-muted:#65738a}
+.hero-note{max-width:760px;color:#e2eaff}.lab-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:20px;align-items:start}
+.lab-card{background:#fff;border:1px solid var(--lab-line);border-radius:18px;padding:clamp(17px,2.5vw,26px);box-shadow:0 8px 28px rgba(24,42,78,.06);margin-bottom:18px}
+.lab-card h2,.lab-card h3{margin-top:0}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:700}.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #cfd8e8;border-radius:10px;font:inherit;background:#fff;color:#17243b}.field textarea{min-height:170px;resize:vertical}.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{display:inline-block;padding:5px 10px;border-radius:999px;background:#edf1ff;color:#2446b4;font-size:.86rem;font-weight:700}.phrase{padding:10px 12px;border-left:3px solid #3157d5;background:#f5f7fc;border-radius:0 9px 9px 0;margin:8px 0}.phrase strong{display:block}.action-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.lab-button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:#3157d5;color:white}.lab-button.secondary{background:#edf1ff;color:#2446b4;border:1px solid #d8e0f7}.model{background:#f5f7fc;border:1px solid var(--lab-line);padding:15px;border-radius:12px;white-space:pre-wrap}.hidden{display:none!important}.checklist{display:grid;gap:9px}.checklist label{display:flex;gap:9px;align-items:flex-start}.muted{color:var(--lab-muted)}.meter{height:9px;background:#e9edf5;border-radius:20px;overflow:hidden}.meter span{display:block;height:100%;background:#3157d5;width:0}.statline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.scenario-title{font-size:clamp(1.35rem,2.4vw,1.8rem)}.notice{padding:12px;border-radius:10px;background:#f1f5ff;color:#35476f}.history-item{padding:10px 0;border-bottom:1px solid var(--lab-line)}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #91a7ff;outline-offset:2px}
+@media(max-width:760px){.lab-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><p class="tag">Pratique active · CECRL A1–C2</p><h1>Laboratoire de communication</h1><p class="hero-note">Passez de la connaissance des règles à la communication réelle. Entraînez-vous avec des situations concrètes, préparez vos idées, réutilisez des expressions utiles et évaluez votre production.</p><p><a href="index.html">← Retour au tableau de bord</a> · <a href="plan-du-site.html">Plan du site</a></p></div></header>
+<main>
+<section class="lab-card">
+<div class="statline"><div><span class="pill">12 missions guidées</span> <span class="pill">6 niveaux</span> <span class="pill">Oral et écrit</span></div><strong id="completedCount">0 mission terminée</strong></div>
+<p class="muted">Choisissez votre niveau et une situation. Vous pouvez préparer une réponse écrite, écouter les expressions en français si votre navigateur le permet, puis consulter un exemple après votre propre tentative.</p>
+<div class="lab-layout">
+<div>
+<div class="field"><label for="level">Votre niveau</label><select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+<div class="field"><label for="scenario">Situation de communication</label><select id="scenario"></select></div>
+<div class="pill-row" id="meta"></div>
+<h2 class="scenario-title" id="scenarioTitle">Chargement de la mission…</h2>
+<p id="context"></p>
+<h3>Votre mission</h3><p id="task"></p>
+<h3>Pour réussir</h3><ul id="goals"></ul>
+</div>
+<div>
+<h3>Expressions utiles</h3><div id="phrases"></div>
+<div class="action-row"><button class="lab-button secondary" id="listenPhrases" type="button">🔊 Écouter les expressions</button><button class="lab-button secondary" id="listenTask" type="button">Écouter la mission</button></div>
+</div>
+</div>
+</section>
+<div class="lab-layout">
+<section class="lab-card">
+<h2>Votre production</h2>
+<p class="muted">Écrivez ce que vous diriez ou utiliseriez comme plan pour votre prise de parole. Pour un entraînement oral, lisez ensuite votre texte à voix haute ou présentez-le sans le lire.</p>
+<div class="field"><label for="response">Votre réponse en français</label><textarea id="response" placeholder="Commencez votre réponse ici…"></textarea></div>
+<div class="statline"><span id="wordCount" class="muted">0 mot</span><span id="draftStatus" class="muted">Brouillon enregistré sur cet appareil</span></div>
+<div class="action-row"><button class="lab-button" id="saveAttempt" type="button">Enregistrer ma tentative</button><button class="lab-button secondary" id="showModel" type="button" aria-expanded="false">Voir un exemple de réponse</button></div>
+<div id="modelWrap" class="hidden" style="margin-top:16px"><h3>Exemple à étudier</h3><div id="model" class="model"></div><p class="muted">Ce modèle est une proposition, pas une réponse unique. Comparez l'organisation et les expressions, puis reformulez avec vos propres idées.</p></div>
+</section>
+<aside>
+<section class="lab-card"><h2>Autoévaluation</h2><p class="muted">Cochez les critères que votre production respecte.</p>
+<div class="checklist" id="criteria"><label><input type="checkbox"> J'ai répondu à la consigne.</label><label><input type="checkbox"> Mon message est organisé et compréhensible.</label><label><input type="checkbox"> J'ai utilisé le vocabulaire adapté.</label><label><input type="checkbox"> J'ai vérifié les accords et les temps.</label></div>
+<div class="field"><label for="confidence">À quel point êtes-vous satisfait ?</label><select id="confidence"><option value="1">1 · Je dois recommencer</option><option value="2">2 · J'ai besoin d'aide</option><option value="3" selected>3 · Je progresse</option><option value="4">4 · Je suis à l'aise</option><option value="5">5 · Je maîtrise</option></select></div>
+<p id="selfFeedback" class="notice" aria-live="polite">Votre progression est personnelle : l'objectif est d'améliorer une chose à chaque tentative.</p>
+</section>
+<section class="lab-card"><h2>Mes missions terminées</h2><div class="meter"><span id="progressBar"></span></div><p id="progressText" class="muted">0 sur 12 mission terminée</p><div id="history"></div><button class="lab-button secondary" id="exportHistory" type="button">Exporter mon bilan (JSON)</button></section>
+</aside>
+</div>
+<section class="lab-card"><h2>Conseil de méthode</h2><ol><li>Lisez la situation et identifiez votre interlocuteur et votre objectif.</li><li>Notez trois idées avant de rédiger ou de parler.</li><li>Réutilisez deux expressions utiles sans les copier mécaniquement.</li><li>Consultez le modèle seulement après votre première tentative.</li><li>Choisissez un critère à améliorer lors de la prochaine mission.</li></ol><p class="muted">Les productions restent enregistrées dans le stockage local de votre navigateur. Elles ne sont ni envoyées à un enseignant ni corrigées automatiquement.</p></section>
+</main>
+<footer>French Language Professeur · Laboratoire de communication · <a href="index.html">Accueil</a></footer>
+<script src="laboratoire-communication.js" defer></script>
+</body></html>
