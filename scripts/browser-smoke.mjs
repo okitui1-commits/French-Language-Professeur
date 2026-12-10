@@ -16,7 +16,7 @@ try {
   ];
   for (const width of [390, 768, 1366]) {
     const page = await browser.newPage({ viewport: { width, height: 844 } });
-    page.on("pageerror", error => failures.push(`JS ${width}px: ${error.message}`));
+    page.on("pageerror", error => failures.push(`JS ${width}px: ${error.stack || error.message}`));
     for (const file of pages) {
       const response = await page.goto(`http://127.0.0.1:4173/${file}`, { waitUntil: "networkidle" });
       if (!response?.ok()) failures.push(`${file}: HTTP ${response?.status()}`);
