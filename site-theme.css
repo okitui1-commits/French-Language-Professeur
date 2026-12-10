@@ -85,3 +85,59 @@ iframe{max-width:100%;border-radius:14px}
  iframe{height:1400px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Targeted component fixes: keep answer choices and progress bars distinct from action buttons/cards */
+button.secondary,.btn.secondary,.secondary{
+  background:var(--soft)!important;
+  color:var(--brand-dark)!important;
+  border:1px solid #dbe5ff!important;
+}
+button.secondary:hover,.btn.secondary:hover,.secondary:hover{
+  background:#e1eaff!important;
+}
+.choices button,.option{
+  display:block;
+  width:100%;
+  min-height:44px;
+  padding:12px 14px!important;
+  text-align:left;
+  background:#f6f8fd!important;
+  color:var(--ink)!important;
+  border:1px solid #e3e9f2!important;
+  box-shadow:none!important;
+  transform:none;
+}
+.choices button:hover,.option:hover{
+  background:#eef3ff!important;
+  color:var(--brand-dark)!important;
+  border-color:#a9bcff!important;
+  box-shadow:none!important;
+  transform:none;
+}
+.option.correct{background:#eaf7ef!important;border-color:#65aa83!important;color:#17623f!important}
+.option.incorrect{background:#fff0f0!important;border-color:#d48b8b!important;color:#8d2929!important}
+.skill .track{
+  display:block;
+  height:10px!important;
+  min-height:10px;
+  padding:0!important;
+  margin:0;
+  border:0!important;
+  border-radius:999px!important;
+  background:#e9edf5!important;
+  box-shadow:none!important;
+  overflow:hidden;
+}
+.skill .track span{
+  display:block;
+  height:100%;
+  padding:0;
+  border:0;
+  border-radius:999px;
+}
+@media(max-width:600px){
+  .skill{grid-template-columns:minmax(88px,110px) minmax(0,1fr) 38px!important;gap:8px!important}
+  .goalrow{align-items:flex-start}
+  table{min-width:560px}
+  .tablewrap{max-width:100%;overflow-x:auto}
+}
