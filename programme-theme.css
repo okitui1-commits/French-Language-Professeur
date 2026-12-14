@@ -1,0 +1,27 @@
+/* Premium CEFR programme system — scoped to the six level programme pages */
+:root{--academy-ink:#17283e;--academy-navy:#14243a;--academy-red:#b64b50;--academy-gold:#c6a66a;--academy-paper:#fffefa;--academy-canvas:#f7f5ef;--academy-muted:#687789;--academy-line:#e7e5de}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--academy-canvas)!important;color:var(--academy-ink)!important;font-family:'DM Sans',Inter,system-ui,sans-serif!important;line-height:1.75!important}
+body>header{background:var(--academy-navy)!important;color:#fff!important;padding:clamp(30px,5vw,58px) max(5vw,22px)!important;border-bottom:3px solid var(--academy-gold)}
+body>header>div,body>main{width:min(1080px,100%);margin-inline:auto}
+body>header h1{font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(2.15rem,5vw,3.65rem)!important;line-height:1.12!important;letter-spacing:-.025em;color:#fff!important;max-width:900px}
+body>header p{color:#d8e0e8!important;max-width:780px}
+body>header a{color:#ead8b5!important;text-underline-offset:4px}
+body>main{padding:clamp(20px,4vw,42px) clamp(14px,3vw,24px)!important}
+body>main>section,.panel,.module,.callout{border-radius:4px!important}
+.panel,.module,.callout{background:var(--academy-paper)!important;border:1px solid var(--academy-line)!important;box-shadow:0 12px 36px rgba(20,36,58,.055);padding:clamp(18px,3vw,28px)!important;margin:18px 0!important}
+.panel h2,main h2{font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(1.5rem,3vw,2.1rem)!important;color:var(--academy-ink)!important;line-height:1.2}
+.panel h3,.module h3{color:var(--academy-ink)!important}
+.tag,.pill{color:var(--academy-red)!important;font-weight:800!important;letter-spacing:.11em!important;text-transform:uppercase;font-size:.72rem!important}
+.grid{gap:14px!important}
+.unit,.tile,.example,.question{background:#f4f1e9!important;border:1px solid var(--academy-line)!important;border-radius:3px!important;padding:18px!important}
+.unit h3{font-size:1.03rem;line-height:1.4}
+a{color:#315b78;text-underline-offset:3px}
+a:hover{color:var(--academy-red)}
+body>header a:focus-visible,body a:focus-visible{outline:3px solid #d7b982;outline-offset:3px}
+button,.button{min-height:44px}
+.callout{border-left:4px solid var(--academy-gold)!important;background:#f7f2e8!important}
+.bar,.progress{background:#e8e4da!important;border-radius:99px!important;overflow:hidden}
+.bar span,.progress span{background:var(--academy-red)!important}
+@media(max-width:680px){body>header{padding:28px 18px!important}body>main{padding:16px 12px!important}.grid{grid-template-columns:1fr!important}.panel,.module,.callout{padding:17px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
