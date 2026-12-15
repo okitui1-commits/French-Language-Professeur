@@ -1,0 +1,27 @@
+/* Progressive oral practice added to each CEFR lesson. Browser speech synthesis only. */
+(()=>{'use strict';
+const level=(location.pathname.match(/(?:^|\/)([abc][12])-/i)||[])[1]?.toUpperCase()||'A1';
+const tasks={A1:'Décris le sujet avec des mots simples. Présente trois objets, personnes ou actions et utilise des phrases courtes.',A2:'Raconte une expérience liée au thème. Situe les événements et relie tes idées avec parce que, puis, ensuite et enfin.',B1:'Présente un point de vue sur le thème. Justifie-le avec deux arguments, un exemple concret et une nuance.',B2:'Construis une intervention structurée. Formule une thèse, développe des arguments, concède une objection et réponds-y.',C1:'Analyse les présupposés et les nuances. Distingue les faits, les interprétations et le positionnement discursif.',C2:'Produis une médiation experte. Reformule les enjeux pour deux publics distincts en préservant les nuances et les limites.'};
+const title=(document.querySelector('main h1,h1')?.textContent||document.title).trim();
+const headings=[...document.querySelectorAll('main h2,main h3,article h2,article h3')].map(x=>x.textContent.trim()).filter(Boolean).slice(0,5);
+const paragraphs=[...document.querySelectorAll('main p,main li,article p')].map(x=>x.textContent.trim()).filter(x=>x.length>35&&x.length<260).slice(0,3);
+const model=(paragraphs.length?paragraphs:[title,...headings.slice(0,2)]).join(' ');
+const section=document.createElement('section');section.className='oral-practice-lesson';section.id='atelier-oral-lecon';section.setAttribute('aria-labelledby','oral-title');
+section.innerHTML='<style>.oral-practice-lesson{margin:2rem auto;padding:1.25rem;max-width:960px;border:1px solid #cbd5e1;border-radius:15px;background:var(--card,#fff);color:inherit;line-height:1.6}.oral-practice-lesson h2{margin-top:0}.oral-practice-lesson .muted{opacity:.78;font-size:.94rem}.oral-practice-lesson .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}.oral-practice-lesson button{font:inherit;padding:.55rem .85rem;border:1px solid #8294ad;border-radius:8px;background:#244f91;color:#fff;cursor:pointer}.oral-practice-lesson button.secondary{background:transparent;color:inherit}.oral-practice-lesson button:focus-visible{outline:3px solid #e0a52b;outline-offset:3px}.oral-practice-lesson .model{padding:.9rem;border-left:4px solid #4776b8;background:rgba(100,130,180,.09);border-radius:6px}.oral-practice-lesson label{display:block;font-weight:650;margin:.6rem 0 .25rem}.oral-practice-lesson textarea{font:inherit;padding:.5rem;border:1px solid #9aa9bc;border-radius:7px;width:100%}.oral-practice-lesson .feedback{min-height:1.5em;font-weight:650}</style>'+
+'<h2 id="oral-title">🎙️ Atelier oral — '+level+'</h2>'+
+'<p class="muted">Écoute, répétition, prise de parole et autoévaluation. La voix est générée par ton navigateur ; ce n’est pas un enregistrement natif.</p>'+
+'<p><strong>Thème de la leçon :</strong> '+title+'</p><div class="model" id="oral-model"></div>'+
+'<div class="actions"><button type="button" id="oral-listen">▶ Écouter le modèle</button><button type="button" class="secondary" id="oral-slow">Écouter lentement</button><button type="button" class="secondary" id="oral-stop">Arrêter</button></div>'+
+'<p id="oral-status" class="muted" aria-live="polite">Prêt à écouter.</p><h3>Défi de production orale</h3><p>'+tasks[level]+'</p>'+
+'<ol><li>Prépare une intervention de 30 à 60 secondes (A1–A2), 1 à 2 minutes (B1–B2) ou 2 à 3 minutes (C1–C2).</li><li>Réutilise au moins cinq mots ou expressions de cette leçon.</li><li>Recommence en améliorant la clarté, la prononciation et les connecteurs.</li></ol>'+
+'<label for="oral-reflection">Mon bilan après avoir parlé</label><textarea id="oral-reflection" rows="3" placeholder="Ce que j’ai réussi… Ce que je vais améliorer…"></textarea>'+
+'<div class="actions"><button type="button" class="secondary" id="oral-copy">Copier mon défi</button></div><p id="oral-feedback" class="feedback" aria-live="polite"></p>';
+section.querySelector('#oral-model').textContent=model;
+(document.querySelector('main')||document.body).appendChild(section);
+const status=section.querySelector('#oral-status'),feedback=section.querySelector('#oral-feedback');
+function say(text,rate){if(!('speechSynthesis'in window)){status.textContent='La synthèse vocale n’est pas disponible dans ce navigateur.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=rate;const v=speechSynthesis.getVoices().find(x=>/^fr([-_]|$)/i.test(x.lang));if(v)u.voice=v;u.onstart=()=>status.textContent='Lecture en cours…';u.onend=()=>status.textContent='Lecture terminée. Répète maintenant à voix haute.';u.onerror=()=>status.textContent='La lecture a été interrompue.';speechSynthesis.speak(u)}
+section.querySelector('#oral-listen').addEventListener('click',()=>say(model,1));
+section.querySelector('#oral-slow').addEventListener('click',()=>say(model,.82));
+section.querySelector('#oral-stop').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();status.textContent='Lecture arrêtée.'});
+section.querySelector('#oral-copy').addEventListener('click',async()=>{const value='Thème : '+title+'\n'+tasks[level];try{await navigator.clipboard.writeText(value);feedback.textContent='Défi copié.'}catch{feedback.textContent=value}});
+})();
