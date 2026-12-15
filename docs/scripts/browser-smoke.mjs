@@ -27,7 +27,7 @@ try{
   await page.locator("#options button").first().click();
   if(i<7)await page.locator("#nextQuestion").click();
  }
- if(seen.size!==8)failures.push("Quiz A1 : répétition détectée avant la fin des 8 questions.");
+ if(seen.size!==8)failures.push("Quiz A1 : répétition détectée avant la fin des 8 questions : "+JSON.stringify([...seen]));
  await page.locator("#activity").selectOption("cards");
  await page.locator("#flipCard").click();
  if(await page.locator("#cardBack").isHidden())failures.push("Atelier : révélation carte mémoire impossible.");
