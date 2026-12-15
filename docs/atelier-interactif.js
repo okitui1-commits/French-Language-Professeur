@@ -175,5 +175,5 @@ $("writing").addEventListener("input",countWords);$("saveWriting").addEventListe
 $("finishWriting").addEventListener("click",()=>{const checks=[...document.querySelectorAll(".writingCheck")];const n=$("writing").value.trim().split(/\s+/).filter(Boolean).length;const ok=n>=minimumWords()&&checks.every(x=>x.checked);$("writingFeedback").textContent=ok?"Autoévaluation validée. Relis encore la grammaire et la cohérence.":"Pour valider, écris au moins "+minimumWords()+" mots pour ce parcours et coche chaque critère après vérification.";record("Autoévaluation écrite",ok)});
 $("resetProgress").addEventListener("click",()=>{if(!confirm("Effacer les statistiques de cet atelier sur cet appareil ?"))return;progress={attempts:0,scored:0,correct:0,activities:{},history:[]};localStorage.setItem(KEY,JSON.stringify(progress));renderProgress()});
 $("exportProgress").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(progress,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="mon-progres-francais.json";a.click();URL.revokeObjectURL(url)});
-renderProgress();updatePathway();chooseActivity();
+renderProgress();updatePathway();
 })();
