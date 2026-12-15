@@ -9,10 +9,11 @@ const groups=[
 ["IB DP","French B SL",4],["IB DP","French B HL",4],["IB DP","French ab initio SL",4]
 ];
 for(const [framework,level,expected] of groups){
- const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
- const re=new RegExp("\\.\\.\\.pack\\(\\""+esc(framework)+"\\",\\""+esc(level)+"\\",[\\s\\S]*?\\n\\]\\)");
- const match=source.match(re);
- const count=match?(match[0].match(/^\\[/gm)||[]).length:0;
+ const marker='...pack("'+framework+'","'+level+'",[';
+ const start=source.indexOf(marker);
+ const end=start<0?-1:source.indexOf("\n])",start);
+ const block=start<0||end<0?"":source.slice(start,end);
+ const count=block.split("\n").filter(line=>line.trimStart().startsWith('["')).length;
  if(count!==expected)errors.push(level+": "+count+" questions trouvées, "+expected+" attendues.");
 }
 if(!source.includes("questionQueue.shift()")||!source.includes("questionQueueKey"))errors.push("Le mécanisme anti-répétition n'est pas présent.");
