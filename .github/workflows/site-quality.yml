@@ -20,5 +20,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check local links and JavaScript syntax
-        run: node scripts/site-audit.mjs
+      - name: Audit published docs links and JavaScript
+        run: cd docs && node scripts/site-audit.mjs
+      - name: Audit learning content and navigation
+        run: cd docs && node scripts/learning-content-audit.mjs
+
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test published pages, navigation and quiz variety
+        run: cd docs && node scripts/browser-smoke.mjs
