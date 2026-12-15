@@ -3,32 +3,105 @@
 const $ = (id) => document.getElementById(id);
 const KEY = "flp-interactive-v1";
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {attempts:0,correct:0,activities:{},history:[]}; } catch { return {attempts:0,scored:0,correct:0,activities:{},history:[]}; } };
-let progress = read(); if(typeof progress.scored!=="number") progress.scored=progress.attempts||0; let current = null, answered = false, cardIndex = 0, cardShown = false, recognition = null;
-const bank = [
-{f:"CECRL",l:"A1",s:"Grammaire",q:"Choisis l'article correct : ___ école est grande.",o:["Le","La","L'","Les"],a:2,e:"École commence par une voyelle : on utilise l'article élidé « l' »."},
-{f:"CECRL",l:"A1",s:"Vocabulaire",q:"Que signifie « J'ai soif » ?",o:["I am hungry","I am thirsty","I am tired","I am cold"],a:1,e:"« Avoir soif » signifie ressentir le besoin de boire."},
-{f:"CECRL",l:"A1",s:"Grammaire",q:"Complète : Nous ___ français.",o:["parle","parles","parlons","parlez"],a:2,e:"Avec « nous », le verbe parler se conjugue « nous parlons »."},
-{f:"CECRL",l:"A2",s:"Grammaire",q:"Hier, elle ___ au marché.",o:["va","est allée","ira","allait aller"],a:1,e:"Le verbe aller se conjugue avec être au passé composé : elle est allée."},
-{f:"CECRL",l:"A2",s:"Vocabulaire",q:"Quel connecteur exprime une conséquence ?",o:["Parce que","Cependant","Donc","Même si"],a:2,e:"« Donc » introduit une conséquence."},
-{f:"CECRL",l:"A2",s:"Grammaire",q:"Choisis la phrase correcte.",o:["Je me suis levé à sept heures.","Je suis me levé à sept heures.","Je m'ai levé à sept heures.","Je me levée à sept heures."],a:0,e:"Au passé composé, un verbe pronominal se construit avec être : je me suis levé."},
-{f:"CECRL",l:"B1",s:"Grammaire",q:"Si j'avais plus de temps, je ___ davantage.",o:["voyage","voyagerai","voyagerais","ai voyagé"],a:2,e:"La structure si + imparfait appelle généralement le conditionnel présent."},
-{f:"CECRL",l:"B1",s:"Connecteurs",q:"« Bien que » est généralement suivi du…",o:["subjonctif","futur simple","participe passé seul","conditionnel passé"],a:0,e:"« Bien que » introduit une concession et se construit avec le subjonctif."},
-{f:"CECRL",l:"B1",s:"Grammaire",q:"La collègue ___ je travaille est très compétente.",o:["que","dont","avec qui","où"],a:2,e:"On dit « travailler avec quelqu'un » : le pronom relatif est « avec qui »."},
-{f:"CECRL",l:"B2",s:"Argumentation",q:"Quelle formulation introduit une concession ?",o:["En premier lieu","Certes…, toutefois…","Par conséquent","Autrement dit"],a:1,e:"« Certes…, toutefois… » reconnaît un argument avant de nuancer ou d'opposer une limite."},
-{f:"CECRL",l:"B2",s:"Grammaire",q:"Il est essentiel que chacun ___ ses responsabilités.",o:["prend","prendra","prenne","a pris"],a:2,e:"L'expression impersonnelle « il est essentiel que » appelle le subjonctif."},
-{f:"CECRL",l:"B2",s:"Vocabulaire",q:"« Étayer une thèse » signifie…",o:["la supprimer","la soutenir par des éléments","la traduire","la rendre plus vague"],a:1,e:"Étayer consiste à soutenir une affirmation par des raisons, des exemples ou des preuves."},
-{f:"CECRL",l:"C1",s:"Analyse du discours",q:"Dans « Il a enfin reconnu son erreur », quel élément présuppose une attente antérieure ?",o:["son","erreur","enfin","reconnu"],a:2,e:"« Enfin » suggère qu'une reconnaissance était attendue ou tardive."},
-{f:"CECRL",l:"C1",s:"Modalisation",q:"Quelle formule atténue le degré de certitude ?",o:["Il est indéniable que","Il semblerait que","Il est certain que","Sans aucun doute"],a:1,e:"« Il semblerait que » présente une hypothèse avec prudence."},
-{f:"CECRL",l:"C1",s:"Registre",q:"Quel choix convient le mieux à une synthèse académique nuancée ?",o:["C'est n'importe quoi","Les résultats tendent à indiquer que","Tout le monde sait que","C'est forcément vrai"],a:1,e:"La formulation distingue les résultats observés d'une certitude absolue."},
-{f:"CECRL",l:"C2",s:"Précision lexicale",q:"Quel adjectif signifie « qui peut être défendu par des arguments solides » ?",o:["Plausible","Banal","Lacunaire","Accessoire"],a:0,e:"« Plausible » désigne ce qui paraît raisonnable ou recevable au regard des éléments disponibles."},
-{f:"CECRL",l:"C2",s:"Rhétorique",q:"Une litote consiste à…",o:["exagérer volontairement","dire moins pour suggérer davantage","répéter un son","opposer deux idées"],a:1,e:"La litote atténue l'expression pour renforcer l'idée suggérée : « ce n'est pas mauvais »."},
-{f:"CECRL",l:"C2",s:"Médiation",q:"Une bonne médiation experte doit avant tout…",o:["simplifier jusqu'à supprimer les nuances","préserver le sens tout en adaptant l'explication au public","reprendre mot à mot le texte source","éviter toute précision"],a:1,e:"La médiation adapte le niveau d'explication sans déformer les informations ni effacer les limites."},
-{f:"IB MYP",l:"PEI · Phase 1",s:"Interaction",q:"Dans un échange très simple, quelle réponse convient à « Comment tu t'appelles ? »",o:["Je m'appelle Lina.","J'ai quinze ans hier.","Je suis allé demain.","Parce que oui."],a:0,e:"La question demande le prénom : « Je m'appelle… » est la réponse adaptée."},
-{f:"IB MYP",l:"PEI · Phase 2",s:"Production",q:"Quel connecteur relie deux actions dans l'ordre ?",o:["Ensuite","Pourtant","Bien que","Néanmoins"],a:0,e:"« Ensuite » marque la succession chronologique."},
-{f:"IB MYP",l:"PEI · Phase 3",s:"Réception",q:"Pour comprendre l'idée principale d'un document, il faut d'abord…",o:["traduire chaque mot","repérer le sujet, l'intention et les informations clés","ignorer le titre","lire uniquement la dernière phrase"],a:1,e:"La compréhension globale s'appuie sur le contexte, le sujet, l'intention et les indices essentiels."},
-{f:"IB DP",l:"French B SL",s:"Production écrite",q:"Quel élément doit guider le choix du type de texte dans une tâche IB ?",o:["Uniquement la longueur","Le destinataire, le contexte et l'objectif","Le nombre de paragraphes seulement","Le temps verbal préféré"],a:1,e:"Le type de texte doit correspondre au destinataire, au contexte et à l'objectif de communication."},
-{f:"IB DP",l:"French B HL",s:"Analyse",q:"Dans l'analyse d'un document, une interprétation solide doit…",o:["s'appuyer sur des indices précis","ignorer le contexte","affirmer sans preuve","résumer sans analyser"],a:0,e:"Une analyse défend une lecture en s'appuyant sur des choix de langue, de structure et de contexte."},
-{f:"IB DP",l:"French ab initio SL",s:"Vocabulaire",q:"Quelle expression sert à demander poliment un renseignement ?",o:["Où est la gare, s'il vous plaît ?","Donne gare maintenant.","Gare être où hier ?","Je gare demain."],a:0,e:"« Où est… s'il vous plaît ? » est une question simple et polie."}
+let progress = read(); if(typeof progress.scored!=="number") progress.scored=progress.attempts||0; let current = null, answered = false, cardIndex = 0, cardShown = false, recognition = null, questionQueue = [], questionQueueKey = "";
+const pack=(f,l,s,rows)=>rows.map(([q,a,b,c,d,n,e])=>({f,l,s,q,o:[a,b,c,d],a:n,e}));
+const bank=[
+...pack("CECRL","A1","Grammaire",[
+["Complète : ___ amie arrive ce soir.","Le","La","L'","Les",2,"Devant une voyelle, le féminin « la » devient « l' »."],
+["Choisis : Nous ___ à Nairobi.","habite","habites","habitons","habitent",2,"Avec « nous », habiter prend la terminaison -ons."],
+["Quelle question demande le prénom ?","Quel âge as-tu ?","Comment tu t'appelles ?","Où habites-tu ?","Quelle heure est-il ?",1,"« Comment tu t'appelles ? » demande le nom."],
+["Complète : Tu ___ étudiant ?","est","es","suis","êtes",1,"Le verbe être avec « tu » est « es »."],
+["Quel est le pluriel de « un journal » ?","des journals","des journales","des journaux","des journal",2,"Le pluriel de journal est journaux."],
+["Choisis la préposition : J'habite ___ Kenya.","au","à la","aux","en le",0,"On dit « au Kenya » pour un pays masculin."],
+["Complète : Je n'___ pas de voiture.","est","ai","as","avons",1,"La négation encadre le verbe : je n'ai pas."],
+["Quelle formule est la plus polie ?","Donne-moi de l'eau.","Je veux eau.","De l'eau !","Je voudrais un verre d'eau, s'il vous plaît.",3,"« Je voudrais… s'il vous plaît » est une demande polie."]
+]),
+...pack("CECRL","A2","Grammaire et communication",[
+["Hier, nous ___ un film français.","regardons","avons regardé","regarderons","regardions demain",1,"Le passé composé exprime ici une action terminée hier."],
+["Quand j'étais petit, je ___ souvent chez ma grand-mère.","vais","suis allé","allais","irai",2,"L'imparfait décrit une habitude passée."],
+["Remplace « les pommes » : Je ___ achète au marché.","lui","leur","les","en",2,"« Les pommes » est un complément d'objet direct pluriel : les."],
+["Quel connecteur exprime l'opposition ?","Donc","Pourtant","Parce que","Ainsi",1,"« Pourtant » marque une opposition."],
+["Complète : Nous allons ___ visiter le musée.","à","de","—","chez",2,"Après « aller » + infinitif, aucun article ne s'intercale : nous allons visiter."],
+["Il fait froid, ___ prends mon manteau.","mais","alors","bien que","malgré",1,"« Alors » introduit une conséquence."],
+["Choisis la phrase correcte.","Elle s'est levé tôt.","Elle a se levée tôt.","Elle s'est levée tôt.","Elle est se lever tôt.",2,"Le verbe pronominal se conjugue avec être au passé composé."],
+["Pour demander son chemin, on dit…","Tu es où hier ?","Pouvez-vous m'indiquer la gare ?","Indique gare.","Je vais où demain hier ?",1,"Cette formule est correcte et polie."]
+]),
+...pack("CECRL","B1","Grammaire et argumentation",[
+["Si nous avions davantage de temps, nous ___ le projet.","terminons","terminerons","terminerions","avons terminé",2,"Si + imparfait appelle le conditionnel présent."],
+["Bien que cette solution ___ coûteuse, elle reste efficace.","est","sera","soit","était",2,"« Bien que » est suivi du subjonctif."],
+["La personne ___ je t'ai parlé arrive demain.","que","dont","à laquelle","où",1,"Parler de quelqu'un : le pronom relatif est « dont »."],
+["Il faut que vous ___ votre candidature avant lundi.","envoyez","envoyiez","enverrez","avez envoyé",1,"« Il faut que » exige le subjonctif : que vous envoyiez."],
+["Quel connecteur introduit une conséquence ?","En revanche","En effet","Par conséquent","Bien que",2,"« Par conséquent » introduit un résultat."],
+["Choisis la formulation la plus nuancée.","Cette mesure est toujours inutile.","Il est possible que cette mesure produise des effets positifs.","Tout le monde est d'accord.","C'est forcément la seule solution.",1,"La modalisation exprime une possibilité plutôt qu'une certitude absolue."],
+["Dans un récit au passé, l'imparfait sert souvent à…","présenter le décor et les habitudes","annoncer un ordre futur","exprimer une action instantanée uniquement","remplacer tous les temps",0,"L'imparfait installe le cadre ou décrit une habitude."],
+["« Malgré les difficultés, elle a persévéré » exprime…","une cause","une concession","une conséquence","un but",1,"« Malgré » introduit un obstacle qui n'empêche pas l'action."]
+]),
+...pack("CECRL","B2","Argumentation et précision",[
+["Quelle formule introduit une concession structurée ?","D'abord et ensuite","Certes…, néanmoins…","En raison de","Autrement dit",1,"La structure reconnaît un argument puis en limite la portée."],
+["Il est indispensable que les données ___ vérifiées.","sont","seront","soient","étaient",2,"« Il est indispensable que » appelle le subjonctif."],
+["Quelle expression signifie « soutenir par des preuves » ?","Écarter une thèse","Étayer une thèse","Contredire sans motif","Éluder un sujet",1,"Étayer une thèse, c'est l'appuyer par des arguments et des preuves."],
+["Le rapport auquel je fais référence… Le pronom « auquel » dépend de…","faire référence à","parler de","se souvenir de","venir chez",0,"On dit « faire référence à quelque chose »."],
+["Quelle phrase exprime une hypothèse passée non réalisée ?","Si j'avais su, je serais venu.","Si je sais, je viendrai.","Quand je sais, je viens.","Je sais que je viendrai.",0,"Si + plus-que-parfait se combine avec le conditionnel passé."],
+["Quel procédé renforce la cohésion d'un texte ?","Répéter la même phrase","Varier les reprises nominales et pronominales","Supprimer les connecteurs","Changer de sujet sans transition",1,"Les reprises évitent les répétitions tout en maintenant les référents."],
+["« En dépit de » peut être remplacé par…","à cause de","malgré","grâce à","afin de",1,"« En dépit de » et « malgré » expriment la concession."],
+["Dans une synthèse, il faut surtout…","juxtaposer les opinions","hiérarchiser et confronter les idées des sources","donner uniquement son avis","copier les documents",1,"Une synthèse organise les convergences et divergences sans juxtaposition mécanique."]
+]),
+...pack("CECRL","C1","Analyse du discours",[
+["Dans « Il a enfin admis les faits », « enfin » suggère…","une action sans attente","une attente ou un retard antérieur","une négation","une certitude scientifique",1,"« Enfin » présuppose que l'événement était attendu."],
+["Quelle formule marque une réserve méthodologique ?","Il est incontestable que","Les données semblent suggérer, sous réserve de…","Il va de soi que","Tout prouve définitivement que",1,"La réserve explicite les limites de l'interprétation."],
+["La polyphonie discursive désigne…","l'absence de voix","la présence ou l'écho de plusieurs points de vue dans un discours","un texte sans auteur","une répétition sonore",1,"La polyphonie fait entendre différentes voix ou positions."],
+["Quel énoncé contient une présupposition ?","Paul a cessé de fumer.","Paul lit un livre.","Paul arrivera demain.","Paul est peut-être là.",0,"« Cesser de » présuppose que l'habitude existait auparavant."],
+["Dans un écrit académique, une source est correctement mobilisée si…","elle est citée sans lien avec l'argument","son apport et ses limites sont explicités","elle remplace l'analyse","elle est présentée comme incontestable",1,"L'analyse doit situer la portée et les limites de la source."],
+["Quelle expression relève d'une modalisation prudente ?","Il est absolument certain","Il semblerait raisonnable d'envisager","Il ne fait aucun doute","C'est nécessairement vrai",1,"« Il semblerait » atténue le degré de certitude."],
+["Une reformulation fidèle doit…","conserver l'idée et le degré de certitude","ajouter des faits","supprimer les réserves","changer la position de l'auteur",0,"La reformulation conserve le sens et la force de l'énoncé."],
+["Quel connecteur introduit une restriction ?","De surcroît","Pour autant","En premier lieu","En définitive",1,"« Pour autant » marque une limite ou une restriction selon le contexte."]
+]),
+...pack("CECRL","C2","Maîtrise experte",[
+["Quel adjectif signifie « qui peut être défendu par des arguments » ?","Plausible","Lacunaire","Accessoire","Péremptoire",0,"« Plausible » désigne une proposition raisonnable au vu des éléments."],
+["Une litote consiste à…","exagérer","dire moins pour suggérer davantage","répéter une idée","inverser deux mots",1,"La litote atténue l'expression pour renforcer l'idée suggérée."],
+["La polysémie désigne…","un mot sans sens","la pluralité de sens possibles d'une unité lexicale","une faute d'accord","une figure sonore",1,"Un mot polysémique possède plusieurs sens selon le contexte."],
+["Quelle stratégie convient à une médiation experte ?","simplifier en effaçant les nuances","adapter le propos au public tout en préservant les distinctions","traduire mot à mot","omettre les incertitudes",1,"La médiation ajuste l'explication sans déformer le contenu."],
+["Une antiphrase consiste à…","dire le contraire de ce que l'on veut faire entendre","répéter un son","décrire objectivement","accumuler des synonymes",0,"L'antiphrase fait entendre un sens contraire, souvent ironique."],
+["Quelle notion désigne le choix d'un mot selon ses associations de sens ?","La connotation","La conjugaison","La ponctuation","La déclinaison",0,"La connotation correspond aux valeurs associées à un mot au-delà de son sens dénoté."],
+["Dans une traduction littéraire, l'équivalence fonctionnelle vise à…","reproduire chaque mot","produire un effet comparable dans la langue cible","supprimer les références culturelles","conserver la syntaxe à tout prix",1,"L'équivalence fonctionnelle privilégie l'effet et la fonction du texte."],
+["Une argumentation dialectique solide doit…","éviter les objections","examiner les objections et préciser la portée de sa thèse","accumuler les affirmations","confondre opinion et preuve",1,"La maîtrise experte intègre les objections et délimite les conclusions."]
+]),
+...pack("IB MYP","PEI · Phase 1","Interaction",[
+["À « Comment tu t'appelles ? », quelle réponse convient ?","Je m'appelle Lina.","J'ai demain.","Parce que oui.","Il est huit heures.",0,"La question demande le prénom."],
+["Choisis le bon article : ___ livre est intéressant.","La","Les","Le","L'",2,"Livre est masculin singulier : le livre."],
+["Quelle expression sert à demander poliment ?","Donne ça.","Je voudrais un renseignement, s'il vous plaît.","Toi, ici.","C'est où hier ?",1,"La formule associe conditionnel de politesse et s'il vous plaît."],
+["Quelle réponse correspond à « Où habites-tu ? »","J'ai quinze ans.","J'habite à Mombasa.","Je m'appelle Ali.","Il est lundi.",1,"La question porte sur le lieu de résidence."]
+]),
+...pack("IB MYP","PEI · Phase 2","Production",[
+["Quel connecteur marque la succession ?","Cependant","Ensuite","Bien que","Néanmoins",1,"« Ensuite » organise les étapes dans le temps."],
+["Complète : Hier, je ___ au cinéma.","vais","suis allé","irai","allais demain",1,"Le passé composé raconte une action terminée."],
+["Quelle phrase décrit une habitude ?","La semaine dernière, j'ai voyagé.","D'habitude, je prends le bus.","Demain, je partirai.","Soudain, il est tombé.",1,"« D'habitude » introduit une habitude."],
+["Pour comparer deux activités, on peut dire…","J'aime plus le sport que la danse.","Je suis sport hier.","La danse parce que demain.","Sport est très.",0,"La structure « plus… que » sert à comparer."]
+]),
+...pack("IB MYP","PEI · Phase 3","Réception et analyse",[
+["Pour dégager l'idée principale d'un document, on repère d'abord…","chaque terminaison","le sujet, l'intention et les informations clés","uniquement les mots inconnus","la dernière ligne",1,"La compréhension globale s'appuie sur le contexte et l'intention."],
+["Une justification convaincante doit…","présenter un exemple pertinent","répéter la question","éviter les preuves","changer de sujet",0,"Un exemple pertinent soutient l'argument."],
+["Quel connecteur exprime une opposition ?","En outre","Toutefois","Ainsi","D'abord",1,"« Toutefois » introduit une opposition ou une réserve."],
+["Une comparaison interculturelle équilibrée doit…","hiérarchiser les cultures","examiner plusieurs perspectives sans généraliser","ignorer le contexte","réduire une culture à un cliché",1,"L'analyse interculturelle évite les généralisations et considère les perspectives."]
+]),
+...pack("IB DP","French B SL","Production écrite",[
+["Quel facteur détermine le type de texte dans une tâche IB ?","Le destinataire, le contexte et l'objectif","Uniquement le nombre de mots","Le temps verbal préféré","La longueur du titre",0,"Le type de texte dépend de la situation de communication."],
+["Quelle organisation convient à un article argumentatif ?","Titre, introduction, arguments structurés, conclusion","Une seule phrase","Liste sans lien","Conclusion avant le sujet sans transition",0,"Un article organise le propos pour un lectorat et un objectif précis."],
+["Quel registre convient à une lettre formelle ?","Salut !","Je vous prie de bien vouloir…","C'est trop cool","À plus",1,"La formule est adaptée à une correspondance formelle."],
+["Une bonne réponse à une consigne IB doit…","traiter les points demandés et respecter le destinataire","réciter un texte mémorisé hors sujet","ignorer le contexte","utiliser le même format partout",0,"La réussite dépend de l'adéquation à la tâche."]
+]),
+...pack("IB DP","French B HL","Analyse et oral",[
+["Une interprétation solide d'un document doit…","s'appuyer sur des indices précis","ignorer le contexte","affirmer sans preuve","résumer uniquement",0,"L'analyse relie les interprétations à des indices observables."],
+["Pour analyser le point de vue d'un auteur, il faut étudier…","les choix lexicaux, le ton et la structure","la longueur du document uniquement","le nombre de paragraphes uniquement","la date seule",0,"Le point de vue se construit par plusieurs choix discursifs."],
+["Dans l'oral individuel, une réponse développée doit…","décrire, analyser et relier au contexte culturel","énumérer des détails sans lien","lire un texte préparé","éviter les exemples",0,"L'oral associe description, interprétation et mise en contexte."],
+["Quel marqueur introduit une nuance ?","Sans exception","Dans une certaine mesure","Il est évident que","Nécessairement",1,"Cette expression limite la portée d'une affirmation."]
+]),
+...pack("IB DP","French ab initio SL","Communication de base",[
+["Quelle question demande un renseignement poliment ?","Où est la gare, s'il vous plaît ?","Gare maintenant.","Je gare demain.","Où gare hier ?",0,"La question est grammaticalement correcte et polie."],
+["Complète : Je ___ un billet pour Paris.","voudrais","voudraient","voudrait","voudrons",0,"« Je voudrais » est une formule de demande polie."],
+["Pour indiquer l'heure d'un rendez-vous, on écrit…","à huit heures","dans huit heure hier","le huit heures","sur huit",0,"On utilise « à » devant l'heure."],
+["Quel message contient une invitation claire ?","Tu viens samedi à 15 h au parc ?","Samedi parc moi.","Tu es parc hier.","Parce que samedi.",0,"Le message précise le jour, l'heure et le lieu."]
+])
 ];
 const cards = [
 ["A1","bonjour","hello / good morning","Bonjour, comment allez-vous ?"],["A1","une bibliothèque","a library","La bibliothèque est près de l'école."],["A2","avoir besoin de","to need","J'ai besoin d'un renseignement."],["A2","la veille","the day before","La veille, nous avions préparé nos affaires."],["B1","se rendre compte de","to realise","Je me suis rendu compte de mon erreur."],["B1","à condition que","provided that","Nous réussirons à condition que chacun participe."],["B2","remettre en question","to challenge / question","Cette étude remet en question une idée reçue."],["B2","nuancer","to qualify / add nuance","Il convient de nuancer cette affirmation."],["C1","un présupposé","a presupposition","Le présupposé mérite d'être explicité."],["C1","étayer une hypothèse","to substantiate a hypothesis","Les données permettent d'étayer cette hypothèse."],["C2","une équivalence fonctionnelle","a functional equivalence","La traduction recherche une équivalence fonctionnelle."],["C2","la polysémie","polysemy","La polysémie dépend souvent du contexte."],["PEI · Phase 1","une salle de classe","a classroom","La salle de classe est grande."],["PEI · Phase 1","un camarade","a classmate","Mon camarade s’appelle Sami."],["PEI · Phase 2","d’habitude","usually","D’habitude, je prends le bus."],["PEI · Phase 2","ensuite","then / afterwards","Ensuite, nous faisons nos devoirs."],["PEI · Phase 3","un point de vue","a point of view","Je peux défendre un point de vue."],["PEI · Phase 3","une conséquence","a consequence","Cette décision a une conséquence importante."],["French B SL","le destinataire","the intended recipient","Le destinataire détermine le registre du texte."],["French B SL","un enjeu","an issue / stake","L’environnement est un enjeu collectif."],["French B HL","la perspective","the perspective","Le document présente une perspective singulière."],["French B HL","sous-entendre","to imply","L’auteur sous-entend une critique."],["French ab initio SL","un renseignement","information","Je voudrais un renseignement, s’il vous plaît."],["French ab initio SL","à gauche","on the left","La pharmacie est à gauche."]
@@ -69,7 +142,7 @@ function record(kind,correct=null){progress.attempts++;if(correct!==null){progre
 function renderProgress(){ $("attempts").textContent=progress.attempts;$("accuracy").textContent=progress.scored?Math.round(progress.correct/progress.scored*100)+"%":"—";$("completed").textContent=Object.values(progress.activities).reduce((a,b)=>a+b,0);$("history").innerHTML=progress.history.length?progress.history.slice(0,6).map(x=>"<li>"+new Date(x.date).toLocaleDateString("fr-FR")+" · "+x.kind+(x.correct===null?"":x.correct?" · réussi":" · à retravailler")+"</li>").join(""):"<li>Aucune activité enregistrée pour le moment.</li>"}
 function speak(text,rate=0.88){if(!("speechSynthesis" in window)){alert("La synthèse vocale n'est pas disponible dans ce navigateur.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";u.rate=rate;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase().startsWith("fr"));if(voice)u.voice=voice;speechSynthesis.speak(u)}
 function chooseActivity(){const mode=$("activity").value;document.querySelectorAll("[data-mode]").forEach(el=>el.hidden=el.dataset.mode!==mode);if(mode==="quiz")newQuestion();if(mode==="cards")renderCard();if(mode==="dictation")$("dictationText").value="";if(mode==="writing"){ $("prompt").textContent=prompts[level()]||prompts.A1;loadDraft() }if(mode==="oral")$("oralPrompt").textContent=prompts[level()]||prompts.A1}
-function newQuestion(){const list=items();if(!list.length){$("question").textContent="Aucune question disponible pour ce parcours.";return}current=list[Math.floor(Math.random()*list.length)];answered=false;$("question").textContent=current.q;$("category").textContent=current.s+" · "+current.l;$("options").innerHTML="";current.o.forEach((option,i)=>{const b=document.createElement("button");b.type="button";b.className="option";b.textContent=option;b.addEventListener("click",()=>answer(i,b));$("options").append(b)});$("quizFeedback").textContent="Choisis une réponse pour recevoir une explication.";$("nextQuestion").hidden=true}
+function newQuestion(){const list=items();if(!list.length){$("question").textContent="Aucune question disponible pour ce parcours.";return}const key=framework()+"|"+level();if(questionQueueKey!==key||questionQueue.length===0){questionQueueKey=key;questionQueue=[...list];for(let i=questionQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[questionQueue[i],questionQueue[j]]=[questionQueue[j],questionQueue[i]]}}current=questionQueue.shift();answered=false;$("question").textContent=current.q;$("category").textContent=current.s+" · "+current.l;$("options").innerHTML="";current.o.forEach((option,i)=>{const b=document.createElement("button");b.type="button";b.className="option";b.textContent=option;b.addEventListener("click",()=>answer(i,b));$("options").append(b)});$("quizFeedback").textContent="Choisis une réponse pour recevoir une explication.";$("nextQuestion").hidden=true}
 function answer(i,button){if(answered)return;answered=true;const ok=i===current.a;document.querySelectorAll(".option").forEach((b,n)=>{b.disabled=true;if(n===current.a)b.classList.add("correct");if(n===i&&!ok)b.classList.add("incorrect")});$("quizFeedback").textContent=(ok?"Bonne réponse ! ":"Pas tout à fait. ")+current.e;$("quizFeedback").className=ok?"feedback good":"feedback bad";record("Quiz",ok);$("nextQuestion").hidden=false}
 function renderCard(){const pool=cards.filter(c=>framework()==="CECRL"?c[0]===level():c[0]===pathway());if(!pool.length){$("cardFront").textContent="Aucune carte pour ce parcours";return}cardIndex=(cardIndex+pool.length)%pool.length;const c=pool[cardIndex];$("cardLevel").textContent=c[0];$("cardFront").textContent=c[1];$("cardBack").textContent=c[2]+" · "+c[3];$("cardBack").hidden=!cardShown;$("flipCard").textContent=cardShown?"Masquer la réponse":"Voir la réponse"}
 function normalize(s){return s.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
